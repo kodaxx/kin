@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Space Grotesk', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+
+  --color-white: #ffffff;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-800: #065f46;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-800: #92400e;
+  --color-rose-50: #fff1f2;
+  --color-rose-200: #fecdd3;
+  --color-rose-800: #9f1239;
+
+  --color-kin-50: #f6f3ff;
+  --color-kin-100: #ece6ff;
+  --color-kin-200: #ddd2ff;
+  --color-kin-300: #c5b3ff;
+  --color-kin-400: #a58aff;
+  --color-kin-500: #7f5ef9;
+  --color-kin-600: #5f3ed7;
+  --color-kin-700: #4f2ac9;
+  --color-kin-800: #40209f;
+  --color-kin-900: #2d186f;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    font-family: 'Space Grotesk', 'Avenir Next', 'Segoe UI', sans-serif;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    background-color: #f6f3ff;
+    background-image:
+      radial-gradient(circle at 8% 8%, rgba(165, 138, 255, 0.18), transparent 32%),
+      radial-gradient(circle at 92% 14%, rgba(95, 62, 215, 0.14), transparent 34%),
+      linear-gradient(180deg, #f7f4ff 0%, #f4f2ff 28%, #ffffff 100%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    color: #020617;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+@layer components {
+  .kin-nav-link {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #475569;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .kin-nav-link:hover {
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  .kin-nav-link:focus-visible {
+    outline: 2px solid #a58aff;
+    outline-offset: 2px;
+  }
+}

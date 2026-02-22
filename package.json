@@ -1,0 +1,38 @@
+{
+  "name": "kin-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "node build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "migrate": "tsx scripts/migrate.ts",
+    "migrate:status": "tsx scripts/migrate.ts --status"
+  },
+  "dependencies": {
+    "@worldcoin/idkit-core": "^4.0.2",
+    "@worldcoin/idkit-standalone": "^2.2.5",
+    "pg": "^8.12.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^5.2.12",
+    "@sveltejs/kit": "^2.36.0",
+    "@sveltejs/vite-plugin-svelte": "^5.0.0",
+    "@tailwindcss/vite": "^4.2.0",
+    "@types/node": "^22.10.1",
+    "@types/pg": "^8.11.10",
+    "dotenv": "^16.4.7",
+    "svelte": "^5.2.7",
+    "svelte-check": "^4.1.1",
+    "tailwindcss": "^4.2.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.6"
+  }
+}

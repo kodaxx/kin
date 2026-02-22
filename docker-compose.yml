@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: kin-postgres
+    environment:
+      POSTGRES_DB: kin
+      POSTGRES_USER: kin
+      POSTGRES_PASSWORD: kin
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kin -d kin"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    image: node:22-alpine
+    container_name: kin-app
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      DATABASE_URL: postgresql://kin:kin@db:5432/kin
+      WORLD_ACTION: kin_link
+      REGISTRY_VERSION: 1
+      REGISTRY_REGEN_DEBOUNCE_SECONDS: 30
+    command: sh -c "npm install && npm run migrate && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
